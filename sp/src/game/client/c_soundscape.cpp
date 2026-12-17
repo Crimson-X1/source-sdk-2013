@@ -1236,7 +1236,11 @@ void C_SoundscapeSystem::UpdateLoopingSound( loopingsound_t &loopSound )
 {
 	if ( loopSound.isAmbient )
 	{
+	#ifdef CRIMSON_MOD		
+		enginesound->EmitAmbientSound( loopSound.pWaveName, loopSound.volumeCurrent, loopSound.pitch, (SND_CHANGE_VOL | SND_SHOULDPAUSE) );
+	#else
 		enginesound->EmitAmbientSound( loopSound.pWaveName, loopSound.volumeCurrent, loopSound.pitch, SND_CHANGE_VOL );
+	#endif
 	}
 	else
 	{
@@ -1247,7 +1251,11 @@ void C_SoundscapeSystem::UpdateLoopingSound( loopingsound_t &loopSound )
 		ep.m_pSoundName =  loopSound.pWaveName;
 		ep.m_flVolume = loopSound.volumeCurrent;
 		ep.m_SoundLevel = loopSound.soundlevel;
+#ifdef CRIMSON_MOD		
+		ep.m_nFlags = SND_CHANGE_VOL | SND_SHOULDPAUSE;
+#else
 		ep.m_nFlags = SND_CHANGE_VOL;
+#endif
 		ep.m_nPitch = loopSound.pitch;
 		ep.m_pOrigin = &loopSound.position;
 

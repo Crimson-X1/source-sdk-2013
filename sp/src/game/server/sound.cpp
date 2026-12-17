@@ -552,7 +552,11 @@ void CAmbientGeneric::Activate( void )
 	
 		// Tracker 76119:  8/12/07 ywb: 
 		//  Make sure pitch and volume are set up to the correct value (especially after restoring a .sav file)
+//#ifdef CRIMSON_MOD
+//		flags |= ( SND_CHANGE_PITCH | SND_CHANGE_VOL | SND_SHOULDPAUSE);  
+//#else
 		flags |= ( SND_CHANGE_PITCH | SND_CHANGE_VOL );  
+//#endif
 
 		// Don't bother sending over to client if volume is zero, though
 		if ( m_dpv.vol > 0 )
@@ -937,7 +941,7 @@ void CAmbientGeneric::InputStopSound( inputdata_t &inputdata )
 void CAmbientGeneric::SendSound( SoundFlags_t flags)
 {
 #ifdef MAPBASE
-	int iFlags = flags != SND_STOP ? ((int)flags | m_iSoundFlags) : flags;
+	int iFlags = flags != SND_STOP ? ((int)flags | m_iSoundFlags | SND_SHOULDPAUSE) : flags;
 	const char *szSoundFile = STRING( m_iszSound );
 	CBaseEntity* pSoundSource = m_hSoundSource;
 	if ( pSoundSource )

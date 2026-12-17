@@ -297,7 +297,7 @@ void CMoveHelperServer::StartSound( const Vector& origin, int channel, char cons
 		ep.m_pSoundName = sample;
 		ep.m_flVolume = volume;
 		ep.m_SoundLevel = soundlevel;
-		ep.m_nFlags = fFlags;
+		ep.m_nFlags = (fFlags | SND_SHOULDPAUSE);
 		ep.m_nPitch = pitch;
 		ep.m_pOrigin = &origin;
 
@@ -312,7 +312,7 @@ void CMoveHelperServer::StartSound( const Vector& origin, int channel, char cons
 		ep.m_pSoundName = sample;
 		ep.m_flVolume = volume;
 		ep.m_SoundLevel = soundlevel;
-		ep.m_nFlags = fFlags;
+		ep.m_nFlags = (fFlags | SND_SHOULDPAUSE);
 		ep.m_nPitch = pitch;
 		ep.m_pOrigin = &origin;
 

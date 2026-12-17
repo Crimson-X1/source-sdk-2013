@@ -880,7 +880,11 @@ void CFuncRotating::RampPitchVol( void )
 	ep.m_pSoundName = STRING(m_NoiseRunning);
 	ep.m_flVolume = fvol;
 	ep.m_SoundLevel = ATTN_TO_SNDLVL( m_flAttenuation );
+#ifdef CRIMSON_MOD	
+	ep.m_nFlags = (SND_CHANGE_PITCH | SND_CHANGE_VOL | SND_SHOULDPAUSE);
+#else
 	ep.m_nFlags = SND_CHANGE_PITCH | SND_CHANGE_VOL;
+#endif
 	ep.m_nPitch = pitch;
 
 	EmitSound( filter, entindex(), ep );

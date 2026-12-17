@@ -1859,7 +1859,7 @@ void CFuncTrackTrain::SoundUpdate( void )
 			ep.m_flVolume = m_flVolume;
 			ep.m_SoundLevel = SNDLVL_NORM;
 			ep.m_nPitch = (int)flpitch;
-			ep.m_nFlags = SND_CHANGE_PITCH;
+			ep.m_nFlags = SND_CHANGE_PITCH  | SND_SHOULDPAUSE;
 			ep.m_pOrigin = &vecWorldSpaceCenter;
 
 			// In multiplayer, don't make this reliable

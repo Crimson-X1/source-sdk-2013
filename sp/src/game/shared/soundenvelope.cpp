@@ -577,7 +577,11 @@ void CSoundPatch::StartSound( float flStartTime )
 		ep.m_pSoundName = STRING(m_iszSoundName);
 		ep.m_flVolume = GetVolumeForEngine();
 		ep.m_SoundLevel = m_soundlevel;
+#ifdef CRIMSON_MOD
+		ep.m_nFlags = (SND_CHANGE_VOL | SND_SHOULDPAUSE | m_baseFlags);
+#else
 		ep.m_nFlags = (SND_CHANGE_VOL | m_baseFlags);
+#endif
 		ep.m_nPitch = (int)m_pitch.Value();
 		ep.m_bEmitCloseCaption = false;
 
@@ -607,7 +611,11 @@ void CSoundPatch::ResumeSound( void )
 			ep.m_pSoundName = STRING(m_iszSoundName);
 			ep.m_flVolume = GetVolumeForEngine();
 			ep.m_SoundLevel = m_soundlevel;
+#ifdef CRIMSON_MOD
+			ep.m_nFlags = (SND_CHANGE_VOL | SND_CHANGE_PITCH | SND_SHOULDPAUSE | m_baseFlags);
+#else
 			ep.m_nFlags = (SND_CHANGE_VOL | SND_CHANGE_PITCH | m_baseFlags);
+#endif
 			ep.m_nPitch = (int)m_pitch.Value();
 
 			CBaseEntity::EmitSound( m_Filter, EntIndex(), ep );
@@ -639,7 +647,11 @@ void CSoundPatch::AddPlayerPost( CBasePlayer *pPlayer )
 		ep.m_pSoundName = STRING(m_iszSoundName);
 		ep.m_flVolume = GetVolumeForEngine();
 		ep.m_SoundLevel = m_soundlevel;
+#ifdef CRIMSON_MOD		
+		ep.m_nFlags = (SND_CHANGE_VOL | SND_SHOULDPAUSE | m_baseFlags);
+#else
 		ep.m_nFlags = (SND_CHANGE_VOL | m_baseFlags);
+#endif
 		ep.m_nPitch = (int)m_pitch.Value();
 
 		CBaseEntity::EmitSound( filter, EntIndex(), ep );
